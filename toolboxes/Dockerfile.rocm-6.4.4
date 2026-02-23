@@ -41,7 +41,12 @@ RUN microdnf -y --nodocs --setopt=install_weak_deps=0 \
   bash ca-certificates libatomic libstdc++ libgcc libgomp sudo \
   rocminfo radeontop 'rocm-*' 'rocblas-*' hipblas 'hipblas-*' \
   procps-ng \
+  curl tar zstd \
   && microdnf clean all && rm -rf /var/cache/dnf/*
+
+# Ollama
+RUN curl -fsSL https://github.com/ollama/ollama/releases/latest/download/ollama-linux-amd64-rocm.tar.zst \
+  | zstd -d | tar -xf - -C /usr/local
 
 # copy
 COPY --from=builder /usr/local/ /usr/local/

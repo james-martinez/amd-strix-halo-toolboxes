@@ -51,7 +51,13 @@ FROM registry.fedoraproject.org/fedora-minimal:43
 RUN microdnf -y --nodocs --setopt=install_weak_deps=0 install \
   bash ca-certificates libatomic libstdc++ libgcc \
   vulkan-loader vulkan-loader-devel vulkaninfo mesa-vulkan-drivers radeontop procps-ng \
+  curl tar zstd \
   && microdnf clean all && rm -rf /var/cache/dnf/*
+
+# Ollama
+RUN curl -fsSL https://github.com/ollama/ollama/releases/latest/download/ollama-linux-amd64.tar.zst \
+  | zstd -d | tar -xf - -C /usr/local
+ENV OLLAMA_VULKAN=1
 
 # amdvlk
 RUN curl -L -o /tmp/amdvlk-2025.Q2.1.x86_64.rpm \
