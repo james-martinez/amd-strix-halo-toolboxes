@@ -92,6 +92,9 @@ RUN microdnf -y --nodocs --setopt=install_weak_deps=0 \
 # Ollama
 RUN curl -fsSL https://github.com/ollama/ollama/releases/latest/download/ollama-linux-amd64-rocm.tar.zst \
   | zstd -d | tar -xf - -C /usr/local
+ENV ROCM_PATH=/opt/rocm \
+    LD_LIBRARY_PATH=/opt/rocm/lib:/opt/rocm/lib64 \
+    HSA_OVERRIDE_GFX_VERSION=11.5.1
 
 # copy
 COPY --from=builder /usr/local/ /usr/local/
